@@ -2,6 +2,8 @@ import * as pdfjs from './vendor/pdf.mjs';
 import { analyzePdf, planRoutes, generatePdf } from './core.js';
 pdfjs.GlobalWorkerOptions.workerSrc = './vendor/pdf.worker.mjs';
 const $ = id => document.getElementById(id);
+// The reference mailing is local-only and is not published with the app.
+if (location.hostname.endsWith('github.io')) $('sample').hidden = true;
 let source = null, analysis = null, filename = '', url = null, busy = false;
 const today = new Date();
 $('date').value = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;

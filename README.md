@@ -2,6 +2,10 @@
 
 A local HTML, CSS, and JavaScript app. PDFs are read and generated entirely in the browser using bundled PDF.js and pdf-lib libraries. No PDF data is uploaded.
 
+**Open the app:** https://wbakerio.github.io/EDDMpaperwork/
+
+The hosted version works without a local server. Updates pushed to `main` are built, tested, and deployed automatically through GitHub Actions. Local sample paperwork is not published.
+
 ## Run
 
 1. Install Node.js (24 or later).
