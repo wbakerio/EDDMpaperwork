@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EDDM · Facing slip generator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/pdf-lib.min.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true">▤</span> EDDM <span class="brand-divider">/</span> <span class="brand-sub">Paperwork studio</span></a><span class="local-badge">Processed on your device</span></header>
+  <main>
+    <div class="intro"><span class="eyebrow">FROM ROUTES TO READY-TO-MAIL</span><h1>Every bundle. A facing slip.</h1><p>Turn your USPS paperwork into a complete set of numbered bundle slips.</p></div>
+    <div class="workspace">
+      <section class="panel setup" aria-labelledby="setup-title">
+        <h2 id="setup-title">Prepare your mailing</h2><p class="section-note">Upload the original USPS PDF, then set your bundle details.</p>
+        <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+        <button type="button" class="drop-zone" id="drop"><span class="upload-icon" aria-hidden="true">↥</span><strong id="file-title">Drop your USPS paperwork here</strong><span id="file-detail">or click to choose a PDF</span><span class="file-tag">PDF · Route lists + facing slips</span></button>
+        <button class="sample-button" id="sample" type="button">Try the included sample</button>
+        <form id="settings">
+          <label for="date">Mailing date</label><input id="date" type="date" required>
+          <div class="input-pair"><div><label for="size">Pieces per bundle</label><input id="size" type="number" min="1" max="1000000" step="1" value="100" required></div><div><label for="fudge">Fudge factor <span class="optional">extras</span></label><input id="fudge" type="number" min="0" max="1000000" step="1" value="0" required></div></div>
+          <p class="hint">A small remainder can join the last full bundle. With 100 per bundle and 1 extra allowed, 501 pieces becomes 4 × 100 and 1 × 101.</p>
+          <button type="button" id="small-forms" class="format-toggle" aria-pressed="false" aria-describedby="small-help"><span><strong>Small Forms</strong><span>Two per letter sheet · Cut stacks</span></span><span class="switch-track" aria-hidden="true"><span></span></span></button>
+          <p id="small-help" class="hint format-help">Off: original full-size facing slips. Documentation sheets always come first at their original size.</p>
+          <button class="primary" id="generate" type="submit" disabled>Generate facing slips</button>
+        </form>
+        <p class="privacy">Your PDF stays in this browser. No uploads or account needed.</p>
+      </section>
+      <section class="panel review" aria-labelledby="review-title">
+        <div class="panel-heading"><h2 id="review-title">Mailing overview</h2><span class="pill" id="ready">Awaiting PDF</span></div>
+        <div id="empty" class="empty"><div class="paper-stack" aria-hidden="true"><span>ZIP / ROUTE</span><b>100</b><small>1 of 6 bundles</small></div><h3>A clear view before you print.</h3><p>Your routes, piece counts, and bundle breakdown will appear here.</p></div>
+        <div id="results" hidden>
+          <div class="metrics"><div><strong id="routes-total">0</strong><span>Routes</span></div><div><strong id="pieces-total">0</strong><span>Mailpieces</span></div><div><strong id="bundles-total">0</strong><span>Facing slips</span></div></div>
+          <p id="source-info" class="source-info"></p>
+          <div class="table-scroll"><table><thead><tr><th>ZIP / Route</th><th>Delivery</th><th class="numeric">Pieces</th><th>Bundle breakdown</th><th class="numeric">Slips</th></tr></thead><tbody id="routes"></tbody></table></div>
+          <div class="output-note"><strong id="output-title">Documentation first, then facing slips</strong><span id="output-description">All PS Form 3602 documentation sheets are included at the front, followed by one facing slip per bundle.</span><span id="print-help" hidden>Print single-sided at 100% / actual size. Set aside the documentation sheets. Keep the slip sheets in PDF order, cut at 5.5 inches, then place the top stack on the bottom stack. Discard the final blank position, if present.</span></div>
+        </div>
+      </section>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite">Ready for your USPS paperwork.</div>
+    <div id="download-area" class="download-area" hidden><div><strong>Your facing slips are ready.</strong><p id="download-info"></p></div><a id="download" class="primary" download>Download PDF</a><a id="preview" target="_blank" rel="noopener">Open PDF</a></div>
+    <footer>EDDM FACING SLIP GENERATOR <span>Made for the last mile.</span></footer>
+  </main>
+</body>
+</html>
